@@ -1,430 +1,861 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دورة الرياضيات للسنة أولى اقتصاد بالإنجليزية | لعلاوي رامي</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #0b1120;
-      color: #f8fafc;
-    }
-    .glass-card {
-      background: rgba(30, 41, 59, 0.7);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .highlight-card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
-      border: 2px solid #3b82f6;
-      box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
-    }
-    @keyframes switchSnowPulse {
-      0%, 100% {
-        transform: scale(1) rotate(0deg);
-        filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.65));
-      }
-      50% {
-        transform: scale(1.15) rotate(15deg);
-        filter: drop-shadow(0 0 25px rgba(59, 130, 246, 0.95));
-      }
-    }
-    @keyframes autoFadeOutIntro {
-      0%, 75% {
-        opacity: 1;
-        visibility: visible;
-      }
-      100% {
-        opacity: 0;
-        visibility: hidden;
-        display: none;
-        pointer-events: none;
-      }
-    }
-    .switch-snow-icon {
-      animation: switchSnowPulse 1.2s ease-in-out infinite;
-    }
-    #switchIntro {
-      animation: autoFadeOutIntro 1.6s ease forwards;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>المجنون رامي ❄️</title>
+    
+    <!-- استيراد خط القاهرة (Cairo) وتجول (Tajawal) من Google Fonts لدعم اللغة العربية بأجمل مظهر -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS للتنسيق المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* إعدادات الخطوط والخلفية الأساسية */
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: radial-gradient(circle at center, #0f172a 0%, #050811 60%, #000000 100%);
+            color: #ffffff;
+        }
+
+        /* حاوية الثلوج المتساقطة في الخلفية */
+        #snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+            transition: opacity 1.2s ease;
+        }
+
+        /* حركة تساقط الثلوج المستمر */
+        .falling-snowflake {
+            position: absolute;
+            top: -40px;
+            color: #e0f2fe;
+            text-shadow: 0 0 8px rgba(186, 230, 253, 0.8);
+            animation: fall linear infinite;
+            opacity: 0.85;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-40px) rotate(0deg) translateX(0px);
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) translateX(15px);
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) translateX(-15px);
+            }
+        }
+
+        /* شارة البداية (Intro Splash Screen) */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #0c1428 0%, #03050a 100%);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        /* ثلوج شارة البداية التي تظهر بكثرة وتختفي بسرعة الواحدة تلو الأخرى */
+        .burst-snowflake {
+            position: absolute;
+            pointer-events: none;
+            animation: popAndVanish 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.9));
+        }
+
+        @keyframes popAndVanish {
+            0% {
+                transform: scale(0) rotate(-30deg);
+                opacity: 0;
+            }
+            35% {
+                transform: scale(1.25) rotate(10deg);
+                opacity: 1;
+            }
+            70% {
+                transform: scale(1) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: scale(0.2) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        /* شعار المجنون رامي في البداية */
+        #brand-reveal {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: center;
+            z-index: 60;
+        }
+
+        #brand-reveal.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .glow-ice {
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.8), 0 0 35px rgba(125, 211, 252, 0.5);
+        }
+
+        .spin-slow {
+            display: inline-block;
+            animation: spinSlow 6s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* البطاقات الزجاجية (Glassmorphism) */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 30px rgba(56, 189, 248, 0.12);
+        }
+
+        /* النص الوردي المتوهج */
+        .pink-glow-text {
+            color: #ff85b3;
+            text-shadow: 0 0 12px rgba(255, 77, 148, 0.65), 0 0 25px rgba(255, 133, 179, 0.35);
+        }
+
+        /* تأثير انتقال الشاشات */
+        .screen-section {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px) scale(0.97);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .screen-section.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        /* زر لا الهارب */
+        #btn-no {
+            transition: left 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.15s ease;
+            touch-action: none;
+        }
+
+        /* كانفاس الثقب الأسود */
+        #blackhole-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease;
+        }
+
+        #blackhole-canvas.visible {
+            opacity: 1;
+        }
+
+        /* حركة نبض اليد 🙏 */
+        .prayer-pulse {
+            display: inline-block;
+            animation: prayerFloat 2.4s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(255, 200, 120, 0.85));
+        }
+
+        @keyframes prayerFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-10px) scale(1.08);
+            }
+        }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between">
+<body>
 
-  <!-- Nintendo Switch Style Intro Screen with ❄️ -->
-  <div id="switchIntro" onclick="this.style.display='none'" class="fixed inset-0 z-50 bg-[#070b14] flex flex-col items-center justify-center select-none cursor-pointer">
-    <div class="w-24 h-24 rounded-3xl bg-slate-900/90 border border-sky-400/30 flex items-center justify-center shadow-2xl">
-      <span class="text-5xl switch-snow-icon">❄️</span>
-    </div>
-    <p class="mt-5 text-sm font-bold tracking-wide text-sky-300">المهندس رامي</p>
-    <p class="mt-1 text-xs text-slate-500">لعلاوي رامي</p>
-  </div>
+    <!-- 1. حاوية الثلوج المتساقطة المستمرة في الخلفية -->
+    <div id="snow-container"></div>
 
-  <!-- Navbar -->
-  <header class="border-b border-slate-800 bg-slate-950/80 sticky top-0 z-40 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-blue-600/30">
-          ❄️
+    <!-- 2. كانفاس الثقب الأسود (يظهر بعد الضغط على نعم تمام) -->
+    <canvas id="blackhole-canvas"></canvas>
+
+    <!-- 3. شارة البداية (Intro Screen) -->
+    <div id="intro-screen">
+        <!-- ستتم إضافة الثلوج السريعة هنا عبر الجافاسكربت -->
+        <div id="burst-layer" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
+        
+        <!-- شعار المجنون رامي -->
+        <div id="brand-reveal" class="px-6">
+            <div class="text-6xl sm:text-7xl mb-4 spin-slow">❄️</div>
+            <h1 class="text-4xl sm:text-6xl font-black tracking-wide text-sky-100 glow-ice">
+                المجنون رامي
+            </h1>
         </div>
-        <div>
-          <h1 class="font-bold text-lg leading-tight text-white">المهندس رامي</h1>
-          <p class="text-xs text-slate-400">إشراف: لعلاوي رامي</p>
-        </div>
-      </div>
-      <a href="#courses" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold px-4 py-2 rounded-xl transition">
-        اشترك الآن
-      </a>
     </div>
-  </header>
 
-  <!-- Hero Section -->
-  <main class="max-w-6xl mx-auto px-4 py-12 space-y-16">
-    <section class="text-center max-w-3xl mx-auto space-y-6">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-semibold">
-        <span>السنة أولى علوم اقتصادية وتجارية وعلوم التسيير (فرع الإنجليزية)</span>
-      </div>
-      <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight">
-        أتقن مقياس <span class="text-blue-400">الرياضيات بالإنجليزية</span> بأسلوب مبسط وعملي
-      </h2>
-      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-        معكم <strong class="text-white">لعلاوي رامي</strong>، طالب هندسة كهربائية وطالب اقتصاد في آنٍ واحد. صممت هذه الدورة لأجمع لك بين الصرامة الرياضية الهندسية وفهم تطبيقاتها الاقتصادية، مع شرح المصطلحات الإنجليزية خطوة بخطوة.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4 pt-2 text-sm text-slate-300">
-        <span class="glass-card px-4 py-2 rounded-xl">⚡ طالب هندسة كهربائية</span>
-        <span class="glass-card px-4 py-2 rounded-xl">📊 طالب اقتصاد</span>
-        <span class="glass-card px-4 py-2 rounded-xl">🇬🇧 شرح مبسط للمصطلحات الإنجليزية</span>
-      </div>
+    <!-- 4. الشارة الترحيبية (Welcome Screen) -->
+    <section id="welcome-screen" class="screen-section">
+        <div class="glass-card w-full max-w-md rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden">
+            <!-- لمسة ضوئية علوية -->
+            <div class="absolute -top-20 -right-20 w-40 h-40 bg-sky-400/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="text-4xl mb-4 animate-bounce">❄️</div>
+            
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3 leading-relaxed">
+                مرحبا عامر تسنيم
+            </h2>
+            
+            <p class="text-sky-200/80 text-sm sm:text-base mb-8">
+                لدي رسالة صغيرة لكِ قبل أن أمضي...
+            </p>
+
+            <button id="btn-suivant" 
+                    dir="ltr"
+                    class="w-full sm:w-auto px-10 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-pink-500 hover:from-sky-400 hover:to-pink-400 text-white font-bold text-lg tracking-wider shadow-lg shadow-indigo-500/30 transform transition active:scale-95 cursor-pointer">
+                Suivant ➔
+            </button>
+        </div>
     </section>
 
-    <!-- Courses Section -->
-    <section id="courses" class="space-y-8">
-      <div class="text-center space-y-2">
-        <h3 class="text-2xl sm:text-3xl font-extrabold text-white">الدورة</h3>
-        <p class="text-slate-400 text-sm">سجل الآن في الدورة</p>
-      </div>
+    <!-- 5. شاشة الرسالة والاختيار (Proposal Screen) -->
+    <section id="proposal-screen" class="screen-section">
+        <div class="glass-card w-full max-w-lg rounded-3xl p-7 sm:p-10 text-center flex flex-col justify-between min-h-[340px] relative">
+            
+            <!-- الرسالة العلوية باللون الوردي -->
+            <div class="mt-2 mb-8">
+                <div class="inline-block px-4 py-1 rounded-full bg-pink-500/15 border border-pink-400/30 text-pink-300 text-xs font-semibold mb-4">
+                    ❄️ رسالة من القلب
+                </div>
+                <p class="text-xl sm:text-2xl font-bold leading-loose pink-glow-text">
+                    لن اقوم بإزعاجك بعد الان. لكن دعيني فقط افكر فيك و اخبر اختك كل عام ان تتذكرك في عيد ميلادك.
+                </p>
+            </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-4xl mx-auto">
-        <!-- Single Course (No Price) -->
-        <div class="highlight-card rounded-2xl p-6 flex flex-col justify-between space-y-6 relative">
-          <div class="absolute -top-3.5 left-6 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
-            متاحة للتسجيل الآن
-          </div>
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-xs font-bold border border-blue-500/20">
-                دورة الرياضيات
-              </span>
-            </div>
-            <h4 class="text-xl font-bold text-white">دورة الرياضيات للسنة أولى اقتصاد بالإنجليزية</h4>
-            <p class="text-slate-300 text-sm leading-relaxed">
-              شرح مفصل لمحاور Mathematics 1 مع حل تمارين نموذجية وتدريب عملي على صياغة الحلول والمصطلحات بالإنجليزية.
-            </p>
-            <ul class="space-y-2 text-sm text-slate-200 pt-2 border-t border-slate-800">
-              <li>✓ شرح شامل للمفاهيم والقوانين</li>
-              <li>✓ تمارين محلولة خطوة بخطوة</li>
-              <li>✓ شرح المصطلحات الرياضية بالإنجليزية</li>
-            </ul>
-          </div>
-          <button type="button" onclick="openModal('دورة الرياضيات للسنة أولى اقتصاد بالإنجليزية')" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-600/30 transition">
-            احجز الآن
-          </button>
-        </div>
+            <!-- الأزرار في الأسفل -->
+            <div class="flex items-center justify-center gap-4 sm:gap-6 mt-auto pt-4 relative">
+                <!-- زر نعم تمام -->
+                <button id="btn-yes"
+                        class="px-7 sm:px-9 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white font-extrabold text-lg shadow-lg shadow-pink-500/40 transform transition hover:scale-105 active:scale-95 cursor-pointer z-30">
+                    نعم تمام
+                </button>
 
-        <!-- Supplication Box -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-6">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20">
-                دعاء
-              </span>
+                <!-- زر لا (الهارب) -->
+                <button id="btn-no"
+                        class="px-7 sm:px-9 py-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/70 text-slate-200 font-bold text-lg shadow-md cursor-pointer z-40">
+                    لا
+                </button>
             </div>
-            <h4 class="text-xl font-bold text-white">دعائكم للاخ رامي</h4>
-            <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800 text-center space-y-2">
-              <p class="text-emerald-300 font-bold text-base leading-relaxed">
-                دعائكم للاخ رامي بالتوفيق والسداد والبركة في الوقت والعلم والعمل.
-              </p>
-            </div>
-            <p class="text-slate-400 text-sm leading-relaxed">
-              نسأل الله أن يوفق الجميع لما فيه الخير والنجاح في المسار الدراسي والجامعي.
-            </p>
-          </div>
         </div>
-      </div>
     </section>
-  </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-800 bg-slate-950 py-6 text-center text-xs text-slate-400 space-y-3">
-    <p>© 2026 لعلاوي رامي — دورة الرياضيات للسنة أولى اقتصاد بالإنجليزية</p>
-    <div>
-      <button type="button" onclick="openAdminModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-bold transition">
-        عرض كل الحجوزات
-      </button>
-    </div>
-  </footer>
+    <!-- 6. الشاشة النهائية فوق الثقب الأسود (Final Black Hole Screen) -->
+    <section id="final-screen" class="screen-section">
+        <div class="w-full max-w-lg text-center px-4 flex flex-col items-center justify-center">
+            
+            <!-- كتابة شكرا لك في أعلى اليد -->
+            <h2 class="text-3xl sm:text-5xl font-black text-amber-200 mb-3 tracking-wide drop-shadow-[0_0_20px_rgba(251,191,36,0.85)]">
+                شكرا لك
+            </h2>
 
-  <!-- Registration Modal -->
-  <div id="regModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-5 relative max-h-[92vh] overflow-y-auto">
-      <button type="button" onclick="closeModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white text-xl font-bold">✕</button>
+            <!-- رمز اليد 🙏 -->
+            <div class="text-7xl sm:text-8xl my-4 prayer-pulse select-none">
+                🙏
+            </div>
 
-      <div>
-        <span id="modalBadge" class="text-xs font-bold px-2.5 py-1 rounded bg-blue-500/20 text-blue-400">تسجيل</span>
-        <h3 id="modalTitle" class="text-xl font-black text-white mt-2"></h3>
-      </div>
+            <!-- الرسالة في منتصف الشاشة -->
+            <div class="mt-4 bg-black/55 backdrop-blur-md border border-amber-300/25 rounded-3xl px-6 py-6 sm:px-8 sm:py-7 shadow-[0_0_40px_rgba(245,158,11,0.2)]">
+                <p class="text-xl sm:text-2xl font-bold text-white leading-relaxed">
+                    هذا الشيء الوحيد اللذي طلبته منك شكرا للموافقة
+                </p>
+            </div>
 
-      <!-- Registration Form -->
-      <form id="regForm" onsubmit="handleBooking(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">الاسم واللقب *</label>
-          <input type="text" id="fullName" required placeholder="مثال: أمين بن علي"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-blue-500" />
         </div>
+    </section>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">رقم الهاتف أو معرف تيليغرام / واتساب *</label>
-          <input type="text" id="contactInfo" required placeholder="مثال: 0550XXXXXX أو @username"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-blue-500" />
-        </div>
+    <!-- 7. الخانة السرية الصغيرة في طرف الصفحة لمعرفة الإجابة -->
+    <button id="secret-corner-btn"
+            title="لوحة المراقبة"
+            class="fixed top-3 left-3 z-[70] w-9 h-9 rounded-full bg-slate-900/40 hover:bg-slate-800/80 border border-white/15 backdrop-blur-md flex items-center justify-center text-xs text-sky-200/70 hover:text-white transition-all duration-300 shadow-lg cursor-pointer">
+        🔒
+    </button>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">إنستغرام (اختياري)</label>
-          <input type="text" id="instagramInfo" placeholder="اختياري — مثال: @username"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-blue-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">البريد الإلكتروني (اختياري)</label>
-          <input type="email" id="studentEmail" placeholder="student@example.com"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-blue-500" />
-        </div>
-
-        <button type="submit" id="submitBtn" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition">
-          تأكيد الحجز
-        </button>
-      </form>
-
-      <!-- Confirmation Box -->
-      <div id="confirmSection" class="hidden space-y-4">
-        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-1">
-          <p id="statusHeadline" class="text-emerald-400 font-bold text-sm">سوف يتم الحجز</p>
-        </div>
-
-        <div id="summaryBox" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-1.5 font-mono text-slate-200"></div>
-
-        <button type="button" onclick="copyBooking()" id="copyBtn" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700 transition">
-          نسخ معلومات الحجز
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bookings Viewer Modal for Ramzi -->
-  <div id="adminModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 relative max-h-[90vh] overflow-y-auto">
-      <button type="button" onclick="closeAdminModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white text-xl font-bold">✕</button>
-
-      <h3 class="text-lg font-black text-white">كل الحجوزات المسجلة</h3>
-
-      <div id="adminLockBox" class="space-y-3">
-        <p class="text-xs text-slate-400">أدخل رمز الدخول الخاص بك لعرض الحجوزات:</p>
-        <input type="password" id="adminPinInput" placeholder="رمز الدخول"
-          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-blue-500" />
-        <p id="adminPinError" class="text-xs text-red-400 hidden">رمز الدخول غير صحيح</p>
-        <button type="button" onclick="unlockBookings()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition">
-          فتح الحجوزات
-        </button>
-      </div>
-
-      <div id="adminBookingsContent" class="hidden space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <span id="bookingsCount" class="text-xs font-bold text-emerald-400"></span>
-          <div class="flex gap-2">
-            <button type="button" onclick="copyAllBookings()" id="copyAllBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700">
-              نسخ الكل
+    <!-- نافذة التحقق من الكود السري وعرض النتيجة -->
+    <div id="secret-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-6 text-center relative border border-sky-400/25">
+            <button id="close-secret-modal"
+                    class="absolute top-3 right-4 text-slate-400 hover:text-white text-xl font-bold cursor-pointer">
+                ✕
             </button>
-            <button type="button" onclick="clearAllBookings()" class="px-3 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-900 text-red-300 text-xs font-bold border border-red-800/60">
-              مسح الكل
-            </button>
-          </div>
+
+            <!-- قسم إدخال الكود -->
+            <div id="auth-section">
+                <div class="text-3xl mb-2">🔐</div>
+                <h3 class="text-lg font-bold text-sky-100 mb-1">منطقة خاصة بـ رامي</h3>
+                <p class="text-xs text-slate-300/80 mb-4">أدخل الكود السري لمعرفة النتيجة</p>
+
+                <input type="password"
+                       id="secret-code-input"
+                       dir="ltr"
+                       placeholder="••••••••"
+                       class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-600/70 focus:border-sky-400 focus:outline-none text-center text-white font-mono tracking-widest mb-3">
+
+                <p id="code-error-msg" class="text-rose-400 text-xs font-semibold mb-3 hidden">
+                    الكود السري غير صحيح!
+                </p>
+
+                <button id="verify-code-btn"
+                        class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-sm shadow-md transition cursor-pointer">
+                    دخول
+                </button>
+            </div>
+
+            <!-- قسم عرض النتيجة بعد إدخال الكود الصحيح -->
+            <div id="status-result-section" class="hidden text-right">
+                <div class="text-center mb-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                        تم التحقق بنجاح ✓
+                    </span>
+                </div>
+
+                <div class="space-y-3 bg-slate-950/60 rounded-2xl p-4 border border-white/10 text-sm">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                        <span class="text-slate-400">الحالة الحالية:</span>
+                        <span id="stat-answer" class="font-extrabold text-amber-300">لم تجب بعد</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                        <span class="text-slate-400">محاولات الضغط على "لا":</span>
+                        <span id="stat-no-count" class="font-bold text-rose-400">0</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-400">وقت الموافقة:</span>
+                        <span id="stat-time" class="font-semibold text-sky-300 text-xs" dir="ltr">--</span>
+                    </div>
+                </div>
+
+                <button id="reset-tracking-btn"
+                        class="mt-4 w-full py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-white/10 transition cursor-pointer">
+                    إعادة تصفير السجل
+                </button>
+            </div>
         </div>
-        <div id="bookingsList" class="space-y-2.5 text-xs"></div>
-      </div>
     </div>
-  </div>
 
-  <script>
-    const STORAGE_KEY = 'ramzi_math_bookings_v1';
-    const ADMIN_PIN = 'Rami2020';
+    <script>
+        /**
+         * تهيئة العناصر والمتغيرات العامة
+         */
+        const introScreen = document.getElementById('intro-screen');
+        const burstLayer = document.getElementById('burst-layer');
+        const brandReveal = document.getElementById('brand-reveal');
+        const snowContainer = document.getElementById('snow-container');
+        
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const proposalScreen = document.getElementById('proposal-screen');
+        const finalScreen = document.getElementById('final-screen');
+        
+        const btnSuivant = document.getElementById('btn-suivant');
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const bhCanvas = document.getElementById('blackhole-canvas');
 
-    let selectedCourse = '';
-    let plainSummaryText = '';
+        // عناصر لوحة المراقبة السرية
+        const secretCornerBtn = document.getElementById('secret-corner-btn');
+        const secretModal = document.getElementById('secret-modal');
+        const closeSecretModal = document.getElementById('close-secret-modal');
+        const authSection = document.getElementById('auth-section');
+        const statusResultSection = document.getElementById('status-result-section');
+        const secretCodeInput = document.getElementById('secret-code-input');
+        const verifyCodeBtn = document.getElementById('verify-code-btn');
+        const codeErrorMsg = document.getElementById('code-error-msg');
+        const statAnswer = document.getElementById('stat-answer');
+        const statNoCount = document.getElementById('stat-no-count');
+        const statTime = document.getElementById('stat-time');
+        const resetTrackingBtn = document.getElementById('reset-tracking-btn');
 
-    function getStoredBookings() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (_) {
-        return [];
-      }
-    }
+        let snowInterval = null;
+        let isBlackHoleActive = false;
 
-    function saveStoredBookings(list) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch (_) {}
-    }
+        /**
+         * إدارة سجل الإجابة وحفظه في المتصفح
+         */
+        const STORAGE_KEY = 'rami_tasnim_response_log';
 
-    function openModal(course) {
-      selectedCourse = course;
-      document.getElementById('modalTitle').textContent = course;
+        function getTrackingData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return {
+                answer: 'لم تجب بعد ⏳',
+                noAttempts: 0,
+                yesTime: '--'
+            };
+        }
 
-      document.getElementById('regForm').reset();
-      document.getElementById('regForm').classList.remove('hidden');
-      document.getElementById('confirmSection').classList.add('hidden');
-      document.getElementById('regModal').classList.remove('hidden');
-      document.getElementById('regModal').classList.add('flex');
-    }
+        function saveTrackingData(data) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            } catch (e) {}
+        }
 
-    function closeModal() {
-      document.getElementById('regModal').classList.add('hidden');
-      document.getElementById('regModal').classList.remove('flex');
-    }
+        function updateSecretStatsUI() {
+            const data = getTrackingData();
+            statAnswer.textContent = data.answer;
+            statNoCount.textContent = `${data.noAttempts} مرة`;
+            statTime.textContent = data.yesTime;
 
-    function handleBooking(e) {
-      e.preventDefault();
+            if (data.answer.includes('نعم')) {
+                statAnswer.className = 'font-extrabold text-emerald-400';
+            } else if (data.noAttempts > 0) {
+                statAnswer.className = 'font-extrabold text-rose-400';
+            } else {
+                statAnswer.className = 'font-extrabold text-amber-300';
+            }
+        }
 
-      const name = document.getElementById('fullName').value.trim();
-      const contact = document.getElementById('contactInfo').value.trim();
-      const instagram = document.getElementById('instagramInfo').value.trim() || 'غير مرفق';
-      const email = document.getElementById('studentEmail').value.trim() || 'غير مرفق';
-      const code = 'BK-' + Math.floor(1000 + Math.random() * 9000);
-      const timeNow = new Date().toLocaleString('ar-DZ');
+        /**
+         * 1. تشغيل تأثير شارة البداية:
+         * ظهور ثلوج كثيرة بسرعة ثم اختفاؤها واحدة تلو الأخرى بسرعة قبل إظهار "المجنون رامي"
+         */
+        function playIntroSequence() {
+            const totalBurstFlakes = 55; // عدد الثلوج المتفجرة في البداية
+            const spawnDuration = 1100;  // المدة الكلية لظهورهم بالمللي ثانية
 
-      const bookingRecord = {
-        code,
-        course: selectedCourse,
-        name,
-        contact,
-        instagram,
-        email,
-        time: timeNow
-      };
+            for (let i = 0; i < totalBurstFlakes; i++) {
+                // توزيع الظهور بشكل متتالي وسريع
+                const delay = (i / totalBurstFlakes) * spawnDuration;
+                
+                setTimeout(() => {
+                    const flake = document.createElement('div');
+                    flake.className = 'burst-snowflake';
+                    flake.textContent = '❄️';
+                    
+                    // موقع وحجم عشوائي في الشاشة
+                    const x = Math.random() * 94 + 3;
+                    const y = Math.random() * 94 + 3;
+                    const size = Math.random() * 26 + 16; // بين 16px و 42px
+                    
+                    flake.style.left = `${x}%`;
+                    flake.style.top = `${y}%`;
+                    flake.style.fontSize = `${size}px`;
+                    
+                    burstLayer.appendChild(flake);
 
-      const existing = getStoredBookings();
-      existing.unshift(bookingRecord);
-      saveStoredBookings(existing);
+                    // إزالة العنصر بعد انتهاء حركة الاختفاء السريعة
+                    setTimeout(() => {
+                        flake.remove();
+                    }, 680);
+                }, delay);
+            }
 
-      plainSummaryText =
-        `رمز الحجز: ${code}\n` +
-        `الوقت: ${timeNow}\n` +
-        `الدورة: ${selectedCourse}\n` +
-        `الاسم واللقب: ${name}\n` +
-        `الهاتف / تيليغرام / واتساب: ${contact}\n` +
-        `إنستغرام: ${instagram}\n` +
-        `بريد الطالب: ${email}`;
+            // إظهار شعار "❄️ المجنون رامي" بعد أن تبدأ الثلوج بالاختفاء السريع
+            setTimeout(() => {
+                brandReveal.classList.add('visible');
+            }, 1350);
 
-      document.getElementById('summaryBox').innerHTML = `
-        <p><span class="text-slate-400">رمز الحجز:</span> <strong>${code}</strong></p>
-        <p><span class="text-slate-400">الدورة:</span> ${selectedCourse}</p>
-        <p><span class="text-slate-400">الاسم:</span> ${name}</p>
-        <p><span class="text-slate-400">التواصل:</span> ${contact}</p>
-        <p><span class="text-slate-400">إنستغرام:</span> ${instagram}</p>
-        <p><span class="text-slate-400">الإيميل:</span> ${email}</p>
-      `;
+            // الانتقال السلس إلى الشارة الترحيبية "مرحبا عامر تسنيم"
+            setTimeout(() => {
+                introScreen.style.opacity = '0';
+                introScreen.style.transform = 'scale(1.05)';
+                
+                setTimeout(() => {
+                    introScreen.style.display = 'none';
+                    welcomeScreen.classList.add('active');
+                }, 850);
+            }, 3400);
+        }
 
-      document.getElementById('statusHeadline').textContent = 'سوف يتم الحجز';
-      document.getElementById('regForm').classList.add('hidden');
-      document.getElementById('confirmSection').classList.remove('hidden');
-    }
+        /**
+         * 2. نظام تساقط الثلوج المستمر في الخلفية (❄️)
+         */
+        function createFallingSnowflake() {
+            if (isBlackHoleActive) return;
 
-    function copyBooking() {
-      navigator.clipboard.writeText(plainSummaryText).then(() => {
-        const copyBtn = document.getElementById('copyBtn');
-        copyBtn.textContent = '✓ تم النسخ';
-        setTimeout(() => { copyBtn.textContent = 'نسخ معلومات الحجز'; }, 2000);
-      });
-    }
+            const flake = document.createElement('div');
+            flake.className = 'falling-snowflake';
+            flake.textContent = '❄️';
 
-    function openAdminModal() {
-      document.getElementById('adminPinInput').value = '';
-      document.getElementById('adminPinError').classList.add('hidden');
-      document.getElementById('adminLockBox').classList.remove('hidden');
-      document.getElementById('adminBookingsContent').classList.add('hidden');
-      document.getElementById('adminModal').classList.remove('hidden');
-      document.getElementById('adminModal').classList.add('flex');
-    }
+            const startLeft = Math.random() * 100;
+            const fontSize = Math.random() * 16 + 12; // 12px - 28px
+            const duration = Math.random() * 4 + 4;   // 4s - 8s
+            const opacity = Math.random() * 0.6 + 0.35;
 
-    function closeAdminModal() {
-      document.getElementById('adminModal').classList.add('hidden');
-      document.getElementById('adminModal').classList.remove('flex');
-    }
+            flake.style.left = `${startLeft}vw`;
+            flake.style.fontSize = `${fontSize}px`;
+            flake.style.animationDuration = `${duration}s`;
+            flake.style.opacity = opacity;
 
-    function unlockBookings() {
-      const pin = document.getElementById('adminPinInput').value.trim();
-      if (pin !== ADMIN_PIN) {
-        document.getElementById('adminPinError').classList.remove('hidden');
-        return;
-      }
-      document.getElementById('adminLockBox').classList.add('hidden');
-      document.getElementById('adminBookingsContent').classList.remove('hidden');
-      renderBookingsList();
-    }
+            snowContainer.appendChild(flake);
 
-    function renderBookingsList() {
-      const list = getStoredBookings();
-      const container = document.getElementById('bookingsList');
-      document.getElementById('bookingsCount').textContent = `عدد الحجوزات: ${list.length}`;
+            setTimeout(() => {
+                flake.remove();
+            }, duration * 1000);
+        }
 
-      if (!list.length) {
-        container.innerHTML = `<div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center text-slate-400">لا توجد حجوزات مسجلة حتى الآن.</div>`;
-        return;
-      }
+        function startBackgroundSnow() {
+            // إنشاء دفعة أولية لملء الشاشة فوراً
+            for (let i = 0; i < 28; i++) {
+                setTimeout(createFallingSnowflake, i * 120);
+            }
+            // استمرار التوليد
+            snowInterval = setInterval(createFallingSnowflake, 220);
+        }
 
-      container.innerHTML = list.map((b, idx) => `
-        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1 font-mono">
-          <div class="flex items-center justify-between text-sky-400 font-bold">
-            <span>${b.code} — ${b.course}</span>
-            <button type="button" onclick="deleteBooking(${idx})" class="px-2.5 py-1 rounded bg-red-950 hover:bg-red-900 text-red-300 border border-red-800/70 text-[11px]">حذف</button>
-          </div>
-          <p><span class="text-slate-400">الاسم:</span> ${b.name}</p>
-          <p><span class="text-slate-400">التواصل:</span> ${b.contact}</p>
-          <p><span class="text-slate-400">إنستغرام:</span> ${b.instagram || 'غير مرفق'}</p>
-          <p><span class="text-slate-400">الإيميل:</span> ${b.email}</p>
-          <p class="text-[11px] text-slate-500">${b.time}</p>
-        </div>
-      `).join('');
-    }
+        function stopBackgroundSnow() {
+            isBlackHoleActive = true;
+            if (snowInterval) clearInterval(snowInterval);
+            snowContainer.style.opacity = '0';
+            setTimeout(() => {
+                snowContainer.innerHTML = '';
+            }, 1200);
+        }
 
-    function deleteBooking(index) {
-      const list = getStoredBookings();
-      list.splice(index, 1);
-      saveStoredBookings(list);
-      renderBookingsList();
-    }
+        /**
+         * 3. التنقل بين الشاشات
+         */
+        btnSuivant.addEventListener('click', () => {
+            welcomeScreen.classList.remove('active');
+            setTimeout(() => {
+                proposalScreen.classList.add('active');
+            }, 350);
+        });
 
-    function clearAllBookings() {
-      saveStoredBookings([]);
-      renderBookingsList();
-    }
+        /**
+         * 4. منطق زر "لا" الهارب (يعمل على الحاسوب والهاتف بسلاسة)
+         */
+        let hasEscapedOnce = false;
 
-    function copyAllBookings() {
-      const list = getStoredBookings();
-      if (!list.length) return;
-      const text = list.map((b, i) =>
-        `#${i + 1} | ${b.code} | ${b.course} | ${b.name} | ${b.contact} | إنستغرام: ${b.instagram || 'غير مرفق'} | إيميل: ${b.email} | ${b.time}`
-      ).join('\n-----------------------------------\n');
+        function moveNoButton(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
 
-      navigator.clipboard.writeText(text).then(() => {
-        const btn = document.getElementById('copyAllBtn');
-        btn.textContent = '✓ تم النسخ';
-        setTimeout(() => { btn.textContent = 'نسخ الكل'; }, 2000);
-      });
-    }
-  </script>
+            // تسجيل محاولة الضغط/الاقتراب من زر "لا"
+            const currentData = getTrackingData();
+            currentData.noAttempts += 1;
+            if (!currentData.answer.includes('نعم')) {
+                currentData.answer = 'حاولت الضغط على "لا" ❌';
+            }
+            saveTrackingData(currentData);
+
+            // نقل الزر إلى body عند أول محاولة هروب ليتحرك بحرية تامة في كامل الشاشة
+            if (!hasEscapedOnce) {
+                const rect = btnNo.getBoundingClientRect();
+                document.body.appendChild(btnNo);
+                btnNo.style.position = 'fixed';
+                btnNo.style.left = `${rect.left}px`;
+                btnNo.style.top = `${rect.top}px`;
+                btnNo.style.margin = '0';
+                hasEscapedOnce = true;
+            }
+
+            const btnWidth = btnNo.offsetWidth || 90;
+            const btnHeight = btnNo.offsetHeight || 50;
+            const padding = 20;
+
+            const maxX = window.innerWidth - btnWidth - padding;
+            const maxY = window.innerHeight - btnHeight - padding;
+
+            // التأكد من اختيار مكان بعيد نسبياً عن الموقع الحالي
+            const currentX = parseFloat(btnNo.style.left) || 0;
+            const currentY = parseFloat(btnNo.style.top) || 0;
+
+            let newX, newY;
+            let attempts = 0;
+            do {
+                newX = Math.max(padding, Math.floor(Math.random() * maxX));
+                newY = Math.max(padding, Math.floor(Math.random() * maxY));
+                attempts++;
+            } while (Math.hypot(newX - currentX, newY - currentY) < 110 && attempts < 10);
+
+            btnNo.style.left = `${newX}px`;
+            btnNo.style.top = `${newY}px`;
+        }
+
+        // تفعيل الهروب عند الاقتراب بالماوس أو اللمس أو محاولة الضغط
+        btnNo.addEventListener('mouseover', moveNoButton);
+        btnNo.addEventListener('touchstart', moveNoButton, { passive: false });
+        btnNo.addEventListener('click', moveNoButton);
+
+        /**
+         * 5. الضغط على زر "نعم تمام" وإظهار الثقب الأسود والرسالة النهائية
+         */
+        btnYes.addEventListener('click', () => {
+            // حفظ الموافقة والتوقيت في السجل السري
+            const currentData = getTrackingData();
+            const now = new Date();
+            const formattedTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' - ' + now.toLocaleDateString();
+            currentData.answer = 'ضغطت على نعم تمام ✅';
+            currentData.yesTime = formattedTime;
+            saveTrackingData(currentData);
+
+            // إخفاء شاشة الاقتراح وزر "لا" الهارب
+            proposalScreen.classList.remove('active');
+            btnNo.style.display = 'none';
+
+            // إيقاف الثلوج
+            stopBackgroundSnow();
+
+            // تشغيل الثقب الأسود
+            bhCanvas.classList.add('visible');
+            initBlackHole();
+
+            // إظهار الشاشة النهائية فوق الثقب الأسود
+            setTimeout(() => {
+                finalScreen.classList.add('active');
+            }, 600);
+        });
+
+        /**
+         * 6. محاكاة الثقب الأسود التفاعلية المتحركة (HTML5 Canvas)
+         */
+        function initBlackHole() {
+            const ctx = bhCanvas.getContext('2d');
+            let width, height, centerX, centerY, baseRadius;
+            let stars = [];
+            let accretionParticles = [];
+            let angleOffset = 0;
+
+            function resize() {
+                width = bhCanvas.width = window.innerWidth;
+                height = bhCanvas.height = window.innerHeight;
+                centerX = width / 2;
+                centerY = height / 2;
+                baseRadius = Math.min(width, height) * 0.14;
+                if (baseRadius < 55) baseRadius = 55;
+                if (baseRadius > 115) baseRadius = 115;
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            // نجوم الخلفية البعيدة
+            for (let i = 0; i < 180; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 1.8 + 0.4,
+                    alpha: Math.random() * 0.8 + 0.2,
+                    twinkleSpeed: Math.random() * 0.03 + 0.01
+                });
+            }
+
+            // جسيمات قرص التراكم (Accretion Disk) التي تدور وتُبتلع داخل الثقب الأسود
+            const particleCount = 340;
+            const colors = ['#ffffff', '#fde68a', '#f59e0b', '#ea580c', '#dc2626', '#fb7185', '#38bdf8'];
+
+            for (let i = 0; i < particleCount; i++) {
+                accretionParticles.push(createAccretionParticle(true));
+            }
+
+            function createAccretionParticle(initial = false) {
+                const maxDist = Math.max(width, height) * 0.65;
+                const dist = initial 
+                    ? baseRadius * 1.15 + Math.random() * (maxDist - baseRadius * 1.15)
+                    : baseRadius * 2.5 + Math.random() * (maxDist - baseRadius * 2.5);
+
+                return {
+                    angle: Math.random() * Math.PI * 2,
+                    distance: dist,
+                    speed: (180 / dist) * 0.028 + 0.006,
+                    inwardSpeed: Math.random() * 0.45 + 0.15,
+                    size: Math.random() * 2.4 + 0.8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: 0.36 // إمالة القرص لإعطاء منظور ثلاثي الأبعاد واقعي
+                };
+            }
+
+            function animateBlackHole() {
+                // مسح تدريجي لإعطاء أثر ذيل ضوئي للجسيمات الدوارة
+                ctx.fillStyle = 'rgba(3, 4, 10, 0.26)';
+                ctx.fillRect(0, 0, width, height);
+
+                // رسم النجوم المتلألئة في الفضاء
+                stars.forEach(star => {
+                    star.alpha += star.twinkleSpeed;
+                    const currentAlpha = 0.35 + Math.abs(Math.sin(star.alpha)) * 0.65;
+                    ctx.fillStyle = `rgba(255, 255, 255, ${currentAlpha})`;
+                    ctx.beginPath();
+                    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                angleOffset += 0.008;
+
+                // رسم هالة الجاذبية الخلفية (Gravitational Lensing Halo)
+                const haloGrad = ctx.createRadialGradient(
+                    centerX, centerY, baseRadius * 0.9,
+                    centerX, centerY, baseRadius * 2.6
+                );
+                haloGrad.addColorStop(0, 'rgba(251, 191, 36, 0.55)');
+                haloGrad.addColorStop(0.35, 'rgba(234, 88, 12, 0.28)');
+                haloGrad.addColorStop(0.7, 'rgba(139, 92, 246, 0.1)');
+                haloGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+                ctx.fillStyle = haloGrad;
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, baseRadius * 2.6, 0, Math.PI * 2);
+                ctx.fill();
+
+                // رسم الجسيمات التي خلف الثقب الأسود أولاً
+                accretionParticles.forEach((p, idx) => {
+                    p.angle += p.speed;
+                    p.distance -= p.inwardSpeed;
+
+                    // إعادة توليد الجسيم عند ابتلاعه في أفق الحدث
+                    if (p.distance <= baseRadius * 0.95) {
+                        accretionParticles[idx] = createAccretionParticle(false);
+                        return;
+                    }
+
+                    // حساب الإحداثيات مع دوران مائل للقرص
+                    const rawX = Math.cos(p.angle) * p.distance;
+                    const rawY = Math.sin(p.angle) * p.distance * p.tilt;
+
+                    // تدوير القرص بزاوية جمالية (-18 درجة)
+                    const rot = -0.32;
+                    const x = centerX + (rawX * Math.cos(rot) - rawY * Math.sin(rot));
+                    const y = centerY + (rawX * Math.sin(rot) + rawY * Math.cos(rot));
+
+                    // إذا كان الجسيم خلف الثقب الأسود، نرفعه قليلاً لمحاكاة انحناء الضوء (عدسة الجاذبية)
+                    let drawY = y;
+                    if (Math.sin(p.angle) < 0 && p.distance < baseRadius * 2.2) {
+                        const bend = (1 - Math.abs(Math.cos(p.angle))) * (baseRadius * 0.65);
+                        drawY -= bend;
+                    }
+
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = p.color;
+                    ctx.beginPath();
+                    ctx.arc(x, drawY, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                });
+
+                // رسم قلب الثقب الأسود (Event Horizon) باللون الأسود الداكن المطلق
+                ctx.fillStyle = '#000000';
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, baseRadius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // رسم حلقة الفوتونات المضيئة حول حافة الثقب الأسود (Photon Ring)
+                ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+                ctx.lineWidth = 2.5;
+                ctx.shadowBlur = 18;
+                ctx.shadowColor = '#f59e0b';
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, baseRadius + 1, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+
+                requestAnimationFrame(animateBlackHole);
+            }
+
+            animateBlackHole();
+        }
+
+        /**
+         * 7. أحداث النافذة السرية المحمية بالكود Rami2020
+         */
+        secretCornerBtn.addEventListener('click', () => {
+            secretCodeInput.value = '';
+            codeErrorMsg.classList.add('hidden');
+            authSection.classList.remove('hidden');
+            statusResultSection.classList.add('hidden');
+            secretModal.classList.remove('hidden');
+            secretModal.classList.add('flex');
+            setTimeout(() => secretCodeInput.focus(), 100);
+        });
+
+        closeSecretModal.addEventListener('click', () => {
+            secretModal.classList.add('hidden');
+            secretModal.classList.remove('flex');
+        });
+
+        secretModal.addEventListener('click', (e) => {
+            if (e.target === secretModal) {
+                secretModal.classList.add('hidden');
+                secretModal.classList.remove('flex');
+            }
+        });
+
+        function checkSecretCode() {
+            const entered = secretCodeInput.value.trim();
+            if (entered === 'Rami2020') {
+                codeErrorMsg.classList.add('hidden');
+                authSection.classList.add('hidden');
+                updateSecretStatsUI();
+                statusResultSection.classList.remove('hidden');
+            } else {
+                codeErrorMsg.classList.remove('hidden');
+                secretCodeInput.value = '';
+                secretCodeInput.focus();
+            }
+        }
+
+        verifyCodeBtn.addEventListener('click', checkSecretCode);
+        secretCodeInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') checkSecretCode();
+        });
+
+        resetTrackingBtn.addEventListener('click', () => {
+            saveTrackingData({
+                answer: 'لم تجب بعد ⏳',
+                noAttempts: 0,
+                yesTime: '--'
+            });
+            updateSecretStatsUI();
+        });
+
+        // بدء التشغيل عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            startBackgroundSnow();
+            playIntroSequence();
+        });
+    </script>
 </body>
 </html>
+```
